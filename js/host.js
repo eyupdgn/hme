@@ -44,7 +44,7 @@ function kilit() {
   setTimeout(() => $("#pwIn").focus(), 100);
   f.onsubmit = (e) => {
     e.preventDefault();
-    if (sifreOzeti($("#pwIn").value.trim()) === OYUN.yoneticiSifreOzeti) {
+    if (sifreOzeti($("#pwIn").value.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, "")) === OYUN.yoneticiSifreOzeti) {
       sessionStorage.setItem("hme-yetki", OYUN.yoneticiSifreOzeti);
       f.classList.add("hidden");
       boot();
