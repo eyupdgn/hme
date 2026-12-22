@@ -292,7 +292,7 @@ async function sonucGoster(n) {
     $("#resIc").textContent = "💸";
     $("#resTitle").textContent = "Yanlış…";
     dl.className = "res-delta " + (r.delta < 0 ? "down" : "zero");
-    dl.textContent = r.delta < 0 ? fmt(r.delta) : "Bahis yoktu";
+    dl.textContent = r.delta < 0 ? fmt(r.delta) : "Jeton yatırmamıştın";
     document.body.classList.add("st-bad");
     ses.yanlis();
     if (navigator.vibrate) navigator.vibrate(200);

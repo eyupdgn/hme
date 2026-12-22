@@ -13,7 +13,7 @@ Kahoot benzeri, canlı yayın görünümlü bir tarayıcı yarışması. Projeks
 |---|---|
 | `index.html` | Giriş sayfası (yayını başlat / koda göre katıl) |
 | `host.html` | **Projeksiyon ekranı**: QR, sorular, sıralama, PK, final |
-| `play.html` | **Öğrencinin telefonu**: katılma, bahis, cevap, tepkiler |
+| `play.html` | **Öğrencinin telefonu**: katılma, jeton yatırma, cevap, tepkiler |
 | `js/config.js` | Firebase bağlantısı + oyun kuralları (jeton, komisyon…) |
 | `js/questions.js` | **Soru seti** (eklemek/değiştirmek için burası) |
 | `js/host.js` | Oyunun yöneticisi: puanlar, komisyon, akış |
