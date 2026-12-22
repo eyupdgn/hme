@@ -225,3 +225,23 @@ body { font-size: clamp(14px, 1.05vw, 22px); }
 .map-row .mg { font-weight: 600; font-size: 1.05em; color: #e9e9f2; }
 .map-foot { text-align: center; font-size: 1.7em; font-weight: 800; margin-top: .6em; animation: sceneIn .8s 4s both; }
 .map-foot small { font-size: .45em; color: var(--muted); font-weight: 600; }
+
+/* Dar / düşük çözünürlüklü ekranlar (ör. 1024–1366 px akıllı tahta) */
+.app { width: 100vw; max-width: 100vw; overflow: hidden; }
+.topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.channel, .top-right { min-width: 0; }
+.pk-bar { width: clamp(8em, 20vw, 22em); }
+.main { grid-template-columns: minmax(0, 1fr) minmax(15em, 22em); }
+.stage, .side { min-width: 0; }
+@media (max-width: 1400px) {
+  body { font-size: clamp(12px, 1.25vw, 18px); }
+  .ch-sub, .hint { display: none; }
+  .plat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .channel .pill, .channel > div:not(.ch-av) { display: none; }
+  .join-pill { display: none; }
+  .main { grid-template-columns: minmax(0, 1fr) 15em; }
+  .qr { width: 13em; height: 13em; }
+  .lobby { gap: 1.6em; }
+}
