@@ -31,12 +31,17 @@ Kahoot benzeri, canlı yayın görünümlü bir tarayıcı yarışması. Projeks
 2. **Add file → Upload files** ile bu klasörün **içindeki** tüm dosya ve klasörleri sürükleyip bırakın (`index.html` repo kökünde olmalı) → **Commit changes**.
 3. Repo'da **Settings → Pages** bölümüne gidin. **Source: Deploy from a branch**, **Branch: `main` / `(root)`** seçin → **Save**.
 4. 1–2 dakika sonra adresiniz hazır olur:
-   `https://KULLANICIADI.github.io/hediye-mi-emek-mi/`
-5. Firebase'de **Kimlik Doğrulama → Ayarlar → Yetkili alanlar** listesinde `KULLANICIADI.github.io` olduğundan emin olun.
+   `https://eyupdgn.github.io/hme/`
+5. Firebase'de **Kimlik Doğrulama → Ayarlar → Yetkili alanlar** listesinde `eyupdgn.github.io` olduğundan emin olun.
 
 > Firebase tarafı (Realtime Database + Anonim giriş + kurallar) zaten kuruldu. Kurallar değişirse `database.rules.json` içeriğini konsoldaki **Kurallar** sekmesine yapıştırın.
 
 ---
+
+## 🔗 Adresler
+
+- **Yönetici paneli (akıllı tahta):** https://eyupdgn.github.io/hme/host.html
+- **Öğrenciler:** QR kodu okutur ya da **eyupdgn.github.io/hme** adresine girip tahtadaki 4 haneli kodu yazar. Oyun sırasında sağ üstte "Geç mi kaldın? Katıl!" kartı hep görünür.
 
 ## 🎮 Sınıfta oynatma
 
