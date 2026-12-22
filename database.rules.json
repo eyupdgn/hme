@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "odalar": {
+      "$oda": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

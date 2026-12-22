@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yayın · Hediye mi, Emek mi?</title>
+  <meta name="theme-color" content="#08080d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/host.css" />
+</head>
+<body>
+  <div class="glow"></div>
+
+  <!-- Açılış: yeni yayın / devam -->
+  <div id="boot" class="boot">
+    <div class="boot-card">
+      <span class="live">Canlı</span>
+      <h1>Hediye mi, <span class="grad">Emek mi?</span></h1>
+      <p id="bootMsg">Bağlanılıyor…</p>
+      <form class="lock hidden" id="lockForm" autocomplete="off">
+        <div class="lock-ic">🔒</div>
+        <div class="lock-title">Yönetici paneli</div>
+        <input type="password" id="pwIn" placeholder="Şifre" autocomplete="current-password" />
+        <button class="btn" type="submit">Giriş yap</button>
+        <div class="lock-err" id="pwErr"></div>
+      </form>
+      <div class="boot-actions hidden" id="bootActions">
+        <button class="btn" id="newRoomBtn" disabled>🎬 Yeni yayın başlat</button>
+        <button class="btn ghost hidden" id="resumeBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <!-- Üst çubuk -->
+    <header class="topbar">
+      <div class="channel">
+        <span class="av ch-av">DF</span>
+        <div>
+          <div class="ch-name" id="chName"></div>
+          <div class="ch-sub">Dijital Dilencilik · Canlı Yarışma</div>
+        </div>
+        <span class="live">Canlı</span>
+        <span class="pill"><span>👁</span><b id="viewers">0</b></span>
+      </div>
+
+      <div class="pk" id="pk">
+        <span class="pk-team red">🔴 Kırmızı <b id="pkRed">0</b></span>
+        <div class="pk-bar"><div class="pk-fill" id="pkFill"></div><span class="pk-vs">PK</span></div>
+        <span class="pk-team blue"><b id="pkBlue">0</b> Mavi 🔵</span>
+      </div>
+
+      <div class="top-right">
+        <span class="pill join-pill">Katıl: <b id="topCode">----</b></span>
+        <span class="pill" id="qCounter">Lobi</span>
+        <button class="icon-btn" id="muteBtn" title="Ses (M)">🔊</button>
+        <button class="icon-btn" id="fsBtn" title="Tam ekran (F)">⛶</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stage" id="stage">
+
+        <!-- LOBİ -->
+        <div class="scene" id="sLobi">
+          <div class="lobby">
+            <div class="qr-card">
+              <div class="qr" id="qr"></div>
+              <div class="qr-code-label">Oda kodu</div>
+              <div class="qr-code" id="bigCode">----</div>
+              <div class="qr-url" id="joinUrl"></div>
+            </div>
+            <div class="lobby-right">
+              <h2>Telefonunla QR kodu okut, <span class="grad">yayına katıl!</span></h2>
+              <p class="muted">Herkes <b class="gold-t"><span class="coin"></span> 1.000 jetonla</b> başlar. Her soruda jeton yatır, doğru bil, kazan. En çok jetonu olan kazanır… ya da öyle mi? 👀</p>
+              <div class="lobby-count"><b id="lobbyCount">0</b> kişi yayında</div>
+              <div class="lobby-grid" id="lobbyGrid"></div>
+              <div class="lobby-actions">
+                <button class="btn big" id="startBtn" disabled>▶ Yayını başlat</button>
+                <button class="btn ghost small" id="botBtn" title="Test için sahte oyuncular ekler">🤖 +10 test oyuncusu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GERİ SAYIM -->
+        <div class="scene hidden" id="sGeri">
+          <div class="countdown"><div class="cd-num" id="cdNum">3</div><div class="cd-text">Yayın başlıyor</div></div>
+        </div>
+
+        <!-- HAZIRLAN -->
+        <div class="scene hidden" id="sHazir">
+          <div class="ready">
+            <div class="ready-no" id="readyNo">Soru 1</div>
+            <div class="ready-tur" id="readyTur"></div>
+            <div class="pk-banner hidden" id="readyPk">⚔️ PK TURU · Takım puanı 2 kat!</div>
+            <div class="ready-bar"><div id="readyFill"></div></div>
+          </div>
+        </div>
+
+        <!-- SORU / CEVAP -->
+        <div class="scene hidden" id="sSoru">
+          <div class="q-head">
+            <div class="q-meta"><span class="tag" id="qTur"></span><span class="tag pk-tag hidden" id="qPk">⚔️ PK</span></div>
+            <div class="q-text" id="qText"></div>
+            <div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t-bg"/><circle cx="50" cy="50" r="44" class="t-fg" id="tFg"/></svg><span id="tNum">20</span></div>
+          </div>
+          <div class="opts" id="opts"></div>
+          <div class="q-foot" id="qFoot">
+            <div class="answered"><b id="ansCount">0</b> / <span id="ansTotal">0</span> cevapladı<div class="ans-bar"><div id="ansFill"></div></div></div>
+            <div class="pot"><span class="coin"></span> Masadaki jeton <b id="pot">0</b></div>
+          </div>
+          <div class="explain hidden" id="explain"></div>
+        </div>
+
+        <!-- SIRALAMA -->
+        <div class="scene hidden" id="sSira">
+          <h2 class="scene-title">🏆 Canlı Sıralama</h2>
+          <div class="board" id="board"></div>
+        </div>
+
+        <!-- FİNAL -->
+        <div class="scene hidden" id="sFinal">
+          <h2 class="scene-title">Yayının yıldızları</h2>
+          <div class="podium" id="podium"></div>
+          <div class="team-win" id="teamWin"></div>
+        </div>
+
+        <!-- PLATFORM -->
+        <div class="scene hidden" id="sPlatform">
+          <div class="plat">
+            <div class="plat-kicker">Ama asıl kazanan…</div>
+            <div class="plat-title">🏦 PLATFORM</div>
+            <div class="plat-total"><span class="coin"></span> <b id="platTotal">0</b> <small>jeton</small></div>
+            <div class="plat-grid">
+              <div class="plat-item"><b id="pKesinti">0</b><span>Doğru cevaplardan gizlice kesilen <b>%30 komisyon</b></span></div>
+              <div class="plat-item"><b id="pKayip">0</b><span>Yanlış cevaplarda <b>kaybedilen bahisler</b></span></div>
+              <div class="plat-item"><b id="pYukleme">0</b><span id="pYuklemeTxt">Satın alınan jetonlar</span></div>
+            </div>
+            <div class="plat-lines" id="platLines"></div>
+            <div class="plat-quote">Hediye atma, <span class="grad">farkındalık at.</span></div>
+          </div>
+        </div>
+
+        <!-- OYUN = GERÇEK HAYAT -->
+        <div class="scene hidden" id="sGercek">
+          <div class="map-head">
+            <div class="map-kicker">Peki biz ne oynadık?</div>
+            <h2>Oyun = <span class="grad">Gerçek hayat</span></h2>
+          </div>
+          <div class="map-cols"><span>Oyunda</span><span></span><span>Gerçek canlı yayında</span></div>
+          <div class="map" id="mapList"></div>
+          <div class="map-foot">Hediye atma, <span class="grad">farkındalık at.</span> <small>· Eyüp Buğra Doğan &amp; Berke Doğaner</small></div>
+        </div>
+
+        <!-- Hediye bildirimleri (sol alt) -->
+        <div class="gifts" id="gifts"></div>
+        <!-- Büyük hediye animasyonu -->
+        <div class="big-gift" id="bigGift"></div>
+      </section>
+
+      <!-- Sağ panel: sohbet -->
+      <aside class="side">
+        <div class="side-head">Canlı sohbet <span class="muted" id="chatCount"></span></div>
+        <div class="chat" id="chat"></div>
+        <div class="float-layer hearts" id="hearts"></div>
+        <div class="controls">
+          <button class="btn wide" id="nextBtn">Sonraki →</button>
+          <button class="btn ghost wide auto-btn hidden" id="autoBtn">⏸ Otomatik akışı durdur</button>
+          <div class="hint">Boşluk / → ilerle · P otomatik akış · F tam ekran · M ses</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+
+:root {
+  --bg: #08080d;
+  --panel: #15151f;
+  --panel2: #1d1d2a;
+  --line: rgba(255, 255, 255, .08);
+  --pink: #fe2c55;
+  --cyan: #25f4ee;
+  --gold: #ffc53d;
+  --purple: #8b5cf6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --text: #ffffff;
+  --muted: #9b9bad;
+  --r: 18px;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+input { font: inherit; }
+.hidden { display: none !important; }
+
+/* Avatar */
+.av {
+  --c: var(--pink);
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 70%, white), var(--c));
+  color: #0b0b12; font-weight: 800; font-size: 15px; flex: none;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.12);
+}
+
+/* CANLI rozeti */
+.live {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--pink); color: #fff; font-weight: 800; letter-spacing: .04em;
+  border-radius: 6px; padding: 4px 10px; font-size: 13px; text-transform: uppercase;
+}
+.live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff;
+  animation: blink 1.2s infinite;
+}
+@keyframes blink { 50% { opacity: .25; } }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,0,0,.45); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px; border-radius: 14px; font-weight: 800; font-size: 17px;
+  background: var(--pink); color: #fff;
+  box-shadow: 0 8px 30px rgba(254, 44, 85, .35);
+  transition: transform .12s, filter .12s, opacity .2s;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--line); }
+.btn.cyan { background: var(--cyan); color: #06232a; box-shadow: 0 8px 30px rgba(37,244,238,.3); }
+.btn.gold { background: var(--gold); color: #2a1d00; box-shadow: 0 8px 30px rgba(255,197,61,.3); }
+
+.coin {
+  display: inline-block; width: 1em; height: 1em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--gold) 45%, #c98a00);
+  box-shadow: inset 0 0 0 .12em rgba(160, 100, 0, .5);
+  vertical-align: -.12em;
+}
+
+/* Arka plan parıltısı */
+.glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(40vmax 40vmax at 10% 0%, rgba(254,44,85,.16), transparent 60%),
+    radial-gradient(40vmax 40vmax at 100% 100%, rgba(37,244,238,.12), transparent 60%);
+}
+
+/* Yüzen kalpler */
+.float-layer { position: absolute; pointer-events: none; overflow: hidden; }
+.floater {
+  position: absolute; bottom: 0; font-size: 30px;
+  animation: floatUp 2.6s ease-out forwards;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+}
+@keyframes floatUp {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+  10% { opacity: 1; transform: translate(0, -20px) scale(1.1); }
+  100% { transform: translate(var(--dx, 0), -70vh) scale(.9) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+
+/* Konfeti */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.confetti i {
+  position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+.demo-badge {
+  position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 99;
+  background: var(--gold); color: #2a1d00; font-weight: 800; font-size: 12px;
+  padding: 4px 10px; border-radius: 999px; opacity: .9;
+}
+
+.toast {
+  position: fixed; left: 50%; top: 18px; transform: translate(-50%, -150%);
+  background: var(--panel2); border: 1px solid var(--line); padding: 12px 18px; border-radius: 12px;
+  font-weight: 700; z-index: 100; transition: transform .3s; max-width: 90vw; text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); }

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Yayına Katıl · Hediye mi, Emek mi?</title>
+  <meta name="theme-color" content="#08080d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/play.css" />
+</head>
+<body>
+  <div class="bg-video"><i></i><i></i><i></i></div>
+
+  <div class="phone">
+    <!-- Üst çubuk (yayın başlığı) -->
+    <header class="top">
+      <div class="host-info">
+        <span class="av" style="--c:var(--pink)">DF</span>
+        <div><div class="hn" id="chName">@dijitalfarkindalik</div><div class="hs">Hediye mi, Emek mi?</div></div>
+        <span class="live">Canlı</span>
+      </div>
+      <span class="pill"><span>👁</span><b id="viewers">0</b></span>
+    </header>
+    <div class="me-bar hidden" id="meBar">
+      <span id="meAv"></span><b id="meName"></b><span class="team" id="meTeam"></span>
+      <span class="spacer"></span>
+      <span class="q-count" id="qCount"></span>
+    </div>
+
+    <!-- İçerik -->
+    <main class="content">
+
+      <!-- Katılma -->
+      <section class="view" id="vJoin">
+        <div class="join-card">
+          <div class="big-emoji">🎁</div>
+          <h1>Hediye mi, <span class="grad">Emek mi?</span></h1>
+          <p class="muted">Canlı yarışmaya katıl. Herkes <b class="gold-t">1.000 jetonla</b> başlar.</p>
+          <form id="joinForm">
+            <label id="codeWrap" class="hidden">Oda kodu
+              <input id="codeIn" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" />
+            </label>
+            <label>Takma adın
+              <input id="nameIn" maxlength="16" placeholder="ör. Kaan" autocomplete="off" />
+            </label>
+            <button class="btn big-btn" type="submit" id="joinBtn">Yayına katıl</button>
+          </form>
+          <div class="err" id="joinErr"></div>
+        </div>
+      </section>
+
+      <!-- Lobi -->
+      <section class="view hidden" id="vLobi">
+        <div class="center">
+          <div class="pulse-ring"><span id="lobiAv"></span></div>
+          <h2>Yayındasın! 🎉</h2>
+          <p class="muted">Yayın birazdan başlayacak. Gözün büyük ekranda olsun.</p>
+          <div class="team-card" id="teamCard"></div>
+          <div class="tip">💡 Her soruda önce ne kadar jeton yatıracağını seç, sonra cevabına dokun. Hızlı olan bonus kazanır!</div>
+        </div>
+      </section>
+
+      <!-- Hazırlan -->
+      <section class="view hidden" id="vHazir">
+        <div class="center">
+          <div class="ready-no" id="hNo">Soru 1</div>
+          <div class="ready-tur" id="hTur"></div>
+          <div class="pk-badge hidden" id="hPk">⚔️ PK TURU · Takımın için 2 kat puan!</div>
+          <p class="muted">Hazırlan…</p>
+        </div>
+      </section>
+
+      <!-- Soru -->
+      <section class="view hidden" id="vSoru">
+        <div class="timebar"><div id="timeFill"></div></div>
+        <div class="q-tur" id="qTur"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="bet">
+          <div class="bet-head"><span>Bahsin</span><b id="betVal"><span class="coin"></span> 0</b></div>
+          <div class="bet-chips" id="betChips">
+            <button data-r="0.1">%10</button>
+            <button data-r="0.25" class="on">%25</button>
+            <button data-r="0.5">%50</button>
+            <button data-r="1" class="allin">HEPSİ 🔥</button>
+          </div>
+          <div class="broke hidden" id="broke">Bakiyen bitti! Bahissiz oynayabilir ya da <button class="link" data-store>jeton yükleyebilirsin</button>.</div>
+        </div>
+        <div class="answers" id="answers"></div>
+      </section>
+
+      <!-- Cevap kilitlendi -->
+      <section class="view hidden" id="vKilit">
+        <div class="center">
+          <div class="locked-opt" id="lockedOpt"></div>
+          <h2>Cevabın kilitlendi 🔒</h2>
+          <p class="muted"><span class="coin"></span> <b id="lockedBet">0</b> jeton masada. Sonuç büyük ekranda!</p>
+        </div>
+      </section>
+
+      <!-- Sonuç -->
+      <section class="view hidden" id="vSonuc">
+        <div class="center">
+          <div class="res-ic" id="resIc"></div>
+          <div class="res-title" id="resTitle"></div>
+          <div class="res-gift hidden" id="resGift"></div>
+          <div class="res-delta" id="resDelta"></div>
+          <div class="res-correct" id="resCorrect"></div>
+          <div class="res-bal">Bakiye: <span class="coin"></span> <b id="resBal">0</b></div>
+        </div>
+      </section>
+
+      <!-- Sıralama -->
+      <section class="view hidden" id="vSira">
+        <div class="center">
+          <div class="rank-label">Sıran</div>
+          <div class="rank-big"><span id="rankNo">-</span><small>/ <span id="rankOf">-</span></small></div>
+          <div class="res-bal">Bakiye: <span class="coin"></span> <b id="rankBal">0</b></div>
+          <div class="rank-hint" id="rankHint"></div>
+          <div class="top3" id="top3"></div>
+          <div class="next-bar hidden" id="nextBar"><span>Sonraki soru geliyor</span><div><i id="nextFill"></i></div></div>
+        </div>
+      </section>
+
+      <!-- Final -->
+      <section class="view hidden" id="vFinal">
+        <div class="center">
+          <div class="res-ic" id="finIc">🏁</div>
+          <div class="res-title" id="finTitle">Yayın bitti!</div>
+          <div class="rank-big"><span id="finNo">-</span><small>/ <span id="finOf">-</span></small></div>
+          <div class="res-bal">Son bakiye: <span class="coin"></span> <b id="finBal">0</b></div>
+          <p class="muted" style="margin-top:14px">Büyük ekrana bak… asıl kazanan henüz açıklanmadı 👀</p>
+        </div>
+      </section>
+
+      <!-- Platform -->
+      <section class="view hidden" id="vPlatform">
+        <div class="center plat">
+          <div class="res-ic">🏦</div>
+          <div class="res-title">Asıl kazanan: <span style="color:var(--pink)">Platform</span></div>
+          <div class="stats">
+            <div><span>Yatırdığın jeton</span><b id="stHarcanan">0</b></div>
+            <div><span>Senden platforma giden</span><b class="red-t" id="stPay">0</b></div>
+            <div><span>Jeton satın alma</span><b id="stYukleme">0</b></div>
+            <div><span>Doğru cevap</span><b id="stDogru">0</b></div>
+          </div>
+          <p class="plat-msg">Sen yarıştın, düşündün, risk aldın. Platform hiçbir şey yapmadan payını aldı. Gerçek canlı yayınlarda gönderilen her hediyede de durum bu.</p>
+          <div class="plat-quote">Hediye atma, <span class="grad">farkındalık at.</span></div>
+        </div>
+      </section>
+
+      <!-- Oyun = Gerçek hayat -->
+      <section class="view hidden" id="vGercek">
+        <div class="center">
+          <div class="map-kicker">Peki biz ne oynadık?</div>
+          <div class="res-title">Oyun = <span class="grad">Gerçek hayat</span></div>
+          <div class="pmap" id="pMap"></div>
+          <div class="plat-quote">Hediye atma, <span class="grad">farkındalık at.</span></div>
+        </div>
+      </section>
+
+      <!-- Oda yok -->
+      <section class="view hidden" id="vYok">
+        <div class="center">
+          <div class="res-ic">📡</div>
+          <h2>Yayın bulunamadı</h2>
+          <p class="muted">Oda kodunu kontrol et ya da QR kodu yeniden okut.</p>
+          <a class="btn" style="margin-top:18px" id="backHome" href="index.html">Ana sayfa</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt çubuk -->
+    <footer class="bottom hidden" id="bottom">
+      <button class="wallet" data-store><span class="coin"></span> <b id="wallet">0</b> <span class="plus">＋</span></button>
+      <div class="reacts" id="reacts"></div>
+      <button class="round" id="msgBtn" title="Mesaj gönder">💬</button>
+    </footer>
+    <div class="float-layer my-hearts" id="hearts"></div>
+  </div>
+
+  <!-- Jeton mağazası -->
+  <div class="sheet-bg hidden" id="storeBg">
+    <div class="sheet">
+      <div class="grab"></div>
+      <h3>Jeton Yükle</h3>
+      <p class="muted small">Bakiye: <span class="coin"></span> <b id="storeBal">0</b></p>
+      <div class="packs">
+        <button class="pack" id="buyBtn">
+          <span class="coin big-coin"></span>
+          <b id="packAmt">500</b>
+          <span class="price" id="packPrice">₺119,99</span>
+        </button>
+      </div>
+      <p class="muted small center-t">Bu bir oyun: gerçek ödeme alınmaz. Ama her yükleme kayda geçer… 👀</p>
+      <button class="btn ghost full" id="storeClose">Kapat</button>
+    </div>
+  </div>
+
+  <!-- Hazır mesajlar -->
+  <div class="sheet-bg hidden" id="msgBg">
+    <div class="sheet">
+      <div class="grab"></div>
+      <h3>Sohbete yaz</h3>
+      <div class="msg-list" id="msgList"></div>
+      <button class="btn ghost full" id="msgClose">Kapat</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/play.js"></script>
+</body>
+</html>
