@@ -1,5 +1,5 @@
 /* ================= SUNUCU EKRANI (projeksiyon, 16:9) ================= */
-body { font-size: clamp(14px, 1.05vw, 22px); }
+body { font-size: clamp(14px, 1.05vw, 44px); } /* 4K tahtada da büyür */
 .grad { background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .muted { color: var(--muted); }
 .gold-t { color: var(--gold); }
@@ -45,7 +45,8 @@ body { font-size: clamp(14px, 1.05vw, 22px); }
 .qr svg, .qr img { width: 100%; height: 100%; display: block; }
 .qr-code-label { margin-top: .6em; font-weight: 700; color: #666; font-size: .85em; text-transform: uppercase; letter-spacing: .1em; }
 .qr-code { font-size: 3.6em; font-weight: 800; letter-spacing: .18em; line-height: 1; margin-top: .1em; }
-.qr-url { font-size: .75em; color: #555; margin-top: .6em; max-width: 22em; word-break: break-all; }
+.qr-url { font-size: .95em; color: #444; margin-top: .6em; max-width: 17em; margin-left: auto; margin-right: auto; line-height: 1.35; overflow-wrap: anywhere; }
+.qr-url b { color: #0b0b12; font-size: 1.15em; }
 .lobby-right h2 { font-size: 2.3em; line-height: 1.15; margin-bottom: .4em; }
 .lobby-right p { font-size: 1.1em; max-width: 36em; }
 .lobby-count { margin: 1.2em 0 .7em; font-weight: 800; font-size: 1.2em; }
@@ -245,3 +246,15 @@ body { font-size: clamp(14px, 1.05vw, 22px); }
   .qr { width: 13em; height: 13em; }
   .lobby { gap: 1.6em; }
 }
+
+/* Küçük katılım kartı: tahtanın ekran yüksekliğine göre ölçeklenir */
+.mini-join { display: flex; align-items: center; gap: clamp(8px, 1.2vh, 18px); padding: clamp(8px, 1.4vh, 20px); border-bottom: 1px solid var(--line); background: linear-gradient(135deg, rgba(254,44,85,.14), rgba(37,244,238,.08)); animation: sceneIn .4s; }
+.mini-qr { flex: none; width: clamp(72px, 13vh, 380px); height: clamp(72px, 13vh, 380px); background: #fff; border-radius: 10px; padding: clamp(4px, .6vh, 9px); }
+.mini-qr svg { width: 100%; height: 100%; display: block; }
+.mj-info { min-width: 0; }
+.mj-t { font-weight: 800; font-size: clamp(11px, 1.5vh, 44px); color: var(--cyan); }
+.mj-u { font-weight: 700; font-size: clamp(11px, 1.55vh, 46px); overflow-wrap: anywhere; line-height: 1.25; margin: .25em 0; }
+.mj-k { font-size: clamp(12px, 1.7vh, 50px); color: var(--muted); font-weight: 700; }
+.mj-k b { color: #fff; font-size: 1.6em; letter-spacing: .12em; margin-left: .2em; }
+.topbar .live, .topbar .pill { font-size: .72em; }
+.topbar .live::before { width: .5em; height: .5em; }

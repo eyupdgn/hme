@@ -162,6 +162,15 @@
 
       <!-- Sağ panel: sohbet -->
       <aside class="side">
+        <!-- Oyun boyunca görünen küçük katılım kartı (geç gelenler için) -->
+        <div class="mini-join hidden" id="miniJoin">
+          <div class="mini-qr" id="miniQr"></div>
+          <div class="mj-info">
+            <div class="mj-t">Geç mi kaldın? Katıl!</div>
+            <div class="mj-u" id="miniUrl"></div>
+            <div class="mj-k">Kod <b id="miniCode">----</b></div>
+          </div>
+        </div>
         <div class="side-head">Canlı sohbet <span class="muted" id="chatCount"></span></div>
         <div class="chat" id="chat"></div>
         <div class="float-layer hearts" id="hearts"></div>

@@ -146,7 +146,12 @@ function qrCiz() {
   qr.addData(u.toString());
   qr.make();
   $("#qr").innerHTML = qr.createSvgTag(8, 0);
-  $("#joinUrl").textContent = u.toString().replace(/^https?:\/\//, "");
+  $("#miniQr").innerHTML = qr.createSvgTag(4, 0);
+  // Kısa adres: site kökü (ör. eyupdgn.github.io/hme) — öğrenci buraya girip kodu yazar
+  const kisa = new URL("./", location.href).toString().replace(/^https?:\/\//, "").replace(/\/$/, "") + (DEMO ? "/?demo=1" : "");
+  $("#joinUrl").innerHTML = `QR okutamıyorsan:<br><b>${esc(kisa)}</b><br>adresine gir, kodu yaz.`;
+  $("#miniUrl").textContent = kisa;
+  $("#miniCode").textContent = kod;
 }
 
 // ------------------------------------------------------------
@@ -162,6 +167,8 @@ function sahneGoster(id) {
   if (sahne === id) return;
   sahne = id;
   if (id !== "sSoru") $("#gifts").innerHTML = "";
+  // Küçük katılım kartı lobi dışında, oyun sürerken görünür
+  $("#miniJoin").classList.toggle("hidden", !["sGeri", "sHazir", "sSoru", "sSira"].includes(id));
   $$(".scene").forEach((s) => s.classList.toggle("hidden", s.id !== id));
 }
 
