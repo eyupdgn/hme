@@ -37,7 +37,7 @@ let oto = true; // otomatik akış açık mı (cevap → sıralama → sonraki s
 // (Tarayıcı sekmesi kapanana kadar tekrar sorulmaz.)
 function kilit() {
   if (DEMO) document.body.insertAdjacentHTML("beforeend", '<div class="demo-badge">🧪 DEMO MODU · Firebase kullanılmıyor</div>');
-  if (sessionStorage.getItem("hme-yetki") === OYUN.yoneticiSifreOzeti) return boot();
+  if (sessionStorage.getItem("hme-yetki") === OYUN.yoneticiSifreOzeti) { $("#lockForm").remove(); return boot(); }
   $("#bootMsg").textContent = "Bu ekran yalnızca yayını yönetenler içindir.";
   const f = $("#lockForm");
   f.classList.remove("hidden");
@@ -46,7 +46,7 @@ function kilit() {
     e.preventDefault();
     if (sifreOzeti($("#pwIn").value.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, "")) === OYUN.yoneticiSifreOzeti) {
       sessionStorage.setItem("hme-yetki", OYUN.yoneticiSifreOzeti);
-      f.classList.add("hidden");
+      f.remove(); // giriş sonrası şifre kutusu sayfada kalmasın
       boot();
     } else {
       $("#pwErr").textContent = "Şifre yanlış";
